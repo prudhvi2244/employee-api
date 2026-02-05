@@ -56,7 +56,7 @@ public class EmployeeServiceImpl implements EmployeeService {
     @Override
     public Employee updateEmployee(Long eid, Employee employee) {
         // fetch object by id
-       Employee existingEmployee= employeeRepository.findById(eid).get();
+       Employee existingEmployee= getEmployee(eid);
        existingEmployee.setEname(employee.getEname());
        existingEmployee.setDepartment(employee.getDepartment());
        existingEmployee.setEsalary(employee.getEsalary());
@@ -64,5 +64,28 @@ public class EmployeeServiceImpl implements EmployeeService {
        Employee emp=employeeRepository.save(existingEmployee);
 
         return emp;
+    }
+
+    @Override
+    public List<Employee> getEmployeesBySalary(double salary) {
+        return employeeRepository.findByEsalaryGreaterThan(salary);
+    }
+
+    @Override
+    public List<Employee> getAllEmployeesByName(String ename) {
+
+        return employeeRepository.getAllEmployeesByName(ename);
+
+    }
+
+    @Override
+    public List<Employee> getAllEmployeesByDepartmentAndEsalary(String department, double esalary) {
+        return employeeRepository.getAllEmployeesByDepartmentAndEsalary(department,esalary);
+    }
+
+    @Override
+    public List<Employee> getAllEmployeesLikeNames(String ename) {
+
+        return employeeRepository.getAllEmployeesLikeName(ename);
     }
 }

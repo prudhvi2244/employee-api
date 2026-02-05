@@ -11,4 +11,8 @@ public interface EmployeeService {
     Employee getEmployee(Long eid);
     void deleteEmployee(Long eid);
     Employee updateEmployee(Long eid,Employee employee);
+    List<Employee> getEmployeesBySalary(double salary);
+    List<Employee> getAllEmployeesByName(String ename);
+    List<Employee> getAllEmployeesByDepartmentAndEsalary(String department,double esalary);
+    List<Employee> getAllEmployeesLikeNames(String ename);
 }
